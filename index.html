@@ -2,90 +2,596 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Personal Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tamim | Developer Portfolio</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      color: #222;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+:root {
+  --bg: #09090f;
+  --card: #12121c;
+  --purple: #9b5cff;
+  --pink: #d45cff;
+  --text: #f5f3ff;
+  --muted: #a5a2b5;
+  --border: rgba(255,255,255,.09);
+}
 
-    .card {
-      background: white;
-      max-width: 500px;
-      width: 100%;
-      padding: 35px 25px;
-      border-radius: 20px;
-      text-align: center;
-      box-shadow: 0 10px 30px #2224;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    h1 {
-      color: #6246c7;
-      font-size: 32px;
-    }
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
 
-    p {
-      line-height: 1.7;
-      color: #555;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    .tag {
-      display: inline-block;
-      background: #eeeaff;
-      color: #6246c7;
-      padding: 9px 15px;
-      border-radius: 20px;
-      margin: 5px;
-    }
+.container {
+  width: min(1100px, 90%);
+  margin: auto;
+}
 
-    a {
-      display: inline-block;
-      background: #6246c7;
-      color: white;
-      text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 25px;
-      margin-top: 15px;
-    }
-  </style>
+/* NAVBAR */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,9,15,.85);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.nav-links a:hover {
+  color: var(--purple);
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: var(--purple);
+  filter: blur(180px);
+  opacity: .23;
+  right: 5%;
+  top: 15%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+  padding: 100px 0;
+}
+
+.tagline {
+  display: inline-block;
+  border: 1px solid rgba(155,92,255,.4);
+  background: rgba(155,92,255,.1);
+  color: #c7a5ff;
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+  margin-bottom: 22px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg,#a66bff,#e18aff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 580px;
+  font-size: 17px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn {
+  padding: 13px 23px;
+  border-radius: 9px;
+  font-weight: 600;
+  transition: .25s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(110deg,#874cff,#bd5cff);
+  color: white;
+  box-shadow: 0 5px 25px rgba(155,92,255,.25);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+/* SECTIONS */
+
+section {
+  padding: 90px 0;
+  scroll-margin-top: 75px;
+}
+
+.section-label {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: clamp(29px,5vw,42px);
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 600px;
+  margin-bottom: 38px;
+}
+
+/* ABOUT */
+
+.about-box {
+  background: linear-gradient(145deg,#171523,#101019);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 32px;
+}
+
+.about-box p {
+  color: var(--muted);
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.skill {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 23px;
+  transition: .25s;
+}
+
+.skill:hover, .project:hover {
+  border-color: rgba(155,92,255,.65);
+  transform: translateY(-5px);
+}
+
+.skill-icon {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.skill h3 {
+  margin-bottom: 5px;
+}
+
+.skill p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+.project {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 27px;
+  transition: .25s;
+}
+
+.project-number {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project h3 {
+  margin: 12px 0;
+  font-size: 21px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.project a {
+  color: #bd91ff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* CONTACT */
+
+.contact-box {
+  background: linear-gradient(135deg,#1c1530,#11111d);
+  border: 1px solid rgba(155,92,255,.3);
+  border-radius: 18px;
+  padding: 45px 25px;
+  text-align: center;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 12px auto 25px;
+  max-width: 500px;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  .nav-inner {
+    min-height: 68px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 580px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-box {
+    padding: 24px;
+  }
+}
+
+@media(max-width:380px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
 </head>
 
 <body>
-  <div class="card">
-    <h1>Hello, World! 👋</h1>
 
-    <h2>Welcome to My Website</h2>
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="#home">Tamim<span>.</span></a>
 
-    <p>
-      Hello! I am a beginner learning
-      programming and web development.
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="tagline">
+        ✦ MY DIGITAL SPACE
+      </div>
+
+      <h1>
+        Hello, I'm <br>
+        <span class="gradient-text">Tamim.</span>
+      </h1>
+
+      <h2>Beginner Web Developer</h2>
+
+      <p>
+        I am learning web development and
+        building my journey one line of code
+        at a time. Welcome to my personal
+        portfolio.
+      </p>
+
+      <div class="buttons">
+        <a href="#projects" class="btn btn-primary">
+          Explore My Work ↗
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+          About Me
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="container">
+
+    <div class="section-label">01 / ABOUT ME</div>
+
+    <h2 class="section-title">
+      A little about <span class="gradient-text">me.</span>
+    </h2>
+
+    <div class="about-box">
+      <p>
+        Hello! I'm Tamim, a beginner who is
+        passionate about technology and
+        programming. I started learning HTML,
+        CSS and GitHub to understand how
+        websites are created.
+
+        <br><br>
+
+        My goal is to become a skilled web
+        developer and build useful digital
+        experiences. This portfolio is the
+        beginning of my journey.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+  <div class="container">
+
+    <div class="section-label">02 / MY SKILLS</div>
+
+    <h2 class="section-title">
+      What I'm <span class="gradient-text">learning.</span>
+    </h2>
+
+    <p class="section-desc">
+      These are the technologies I'm currently
+      exploring and practicing.
     </p>
 
-    <h3>My Learning Journey</h3>
+    <div class="skills-grid">
 
-    <span class="tag">HTML</span>
-    <span class="tag">CSS</span>
-    <span class="tag">GitHub</span>
+      <div class="skill">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML</h3>
+        <p>Website structure</p>
+      </div>
 
-    <p>My dream is to become a Web Developer.</p>
+      <div class="skill">
+        <div class="skill-icon">🎨</div>
+        <h3>CSS</h3>
+        <p>Design and styling</p>
+      </div>
 
-    <a href="https://github.com/">
-      Visit GitHub
-    </a>
+      <div class="skill">
+        <div class="skill-icon">🐙</div>
+        <h3>GitHub</h3>
+        <p>Code and repositories</p>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">⚡</div>
+        <h3>JavaScript</h3>
+        <p>Coming soon</p>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">📱</div>
+        <h3>Responsive Design</h3>
+        <p>Mobile-friendly layouts</p>
+      </div>
+
+      <div class="skill">
+        <div class="skill-icon">💡</div>
+        <h3>Problem Solving</h3>
+        <p>Learning every day</p>
+      </div>
+
+    </div>
   </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+  <div class="container">
+
+    <div class="section-label">03 / MY PROJECTS</div>
+
+    <h2 class="section-title">
+      Things I've <span class="gradient-text">built.</span>
+    </h2>
+
+    <p class="section-desc">
+      A few projects from my learning journey.
+      More projects coming soon.
+    </p>
+
+    <div class="projects-grid">
+
+      <div class="project">
+        <div class="project-number">PROJECT 01</div>
+        <h3>My First Website</h3>
+        <p>
+          My first HTML project, published
+          online using GitHub Pages.
+        </p>
+        <a href="https://tamimmohammed452-prog.github.io/my-first-project/" target="_blank">
+          View Website ↗
+        </a>
+      </div>
+
+      <div class="project">
+        <div class="project-number">PROJECT 02</div>
+        <h3>Personal Portfolio</h3>
+        <p>
+          A dark-themed personal portfolio
+          built with HTML and CSS.
+        </p>
+        <a href="#home">
+          You are here ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <div class="container">
+
+    <div class="contact-box">
+      <div class="section-label">04 / GET IN TOUCH</div>
+
+      <h2 class="section-title">
+        Let's connect.
+      </h2>
+
+      <p>
+        Interested in my learning journey?
+        You can explore my GitHub profile
+        and follow my projects.
+      </p>
+
+      <a
+        class="btn btn-primary"
+        href="https://github.com/tamimmohammed452-prog"
+        target="_blank">
+        Visit My GitHub ↗
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Tamim. Built with HTML & CSS.
+    <br>
+    Learning today. Building tomorrow.
+  </div>
+</footer>
+
 </body>
 </html>
