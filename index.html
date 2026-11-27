@@ -1,12 +1,91 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Website</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      max-width: 500px;
+      width: 100%;
+      padding: 35px 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px #2224;
+    }
+
+    h1 {
+      color: #6246c7;
+      font-size: 32px;
+    }
+
+    p {
+      line-height: 1.7;
+      color: #555;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #eeeaff;
+      color: #6246c7;
+      padding: 9px 15px;
+      border-radius: 20px;
+      margin: 5px;
+    }
+
+    a {
+      display: inline-block;
+      background: #6246c7;
+      color: white;
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      margin-top: 15px;
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Hello World!</h1>
+  <div class="card">
+    <h1>Hello, World! 👋</h1>
+
     <h2>Welcome to My Website</h2>
-    <p>My name is Tamim.</p>
-    <p>I am learning HTML.</p>
+
+    <p>
+      Hello! I am a beginner learning
+      programming and web development.
+    </p>
+
+    <h3>My Learning Journey</h3>
+
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">GitHub</span>
+
+    <p>My dream is to become a Web Developer.</p>
+
+    <a href="https://github.com/">
+      Visit GitHub
+    </a>
+  </div>
 </body>
 </html>
